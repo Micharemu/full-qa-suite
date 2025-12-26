@@ -1,0 +1,25 @@
+name: Full QA Suite CI
+
+on: [push]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install & Run Mock API
+        run: |
+          cd mock-api
+          npm install
+          npm start &
+
+      - name: Run Cypress Tests
+        run: |
+          cd cypress-tests
+          npm install
+          npm test
